@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>عالمنا الخاص ❤️</title>
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#ff6b81',
+                        secondary: '#4a4a4a',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-animated-gradient text-secondary min-h-screen flex flex-col items-center relative pb-10">
+
+<!-- Particles Background Layer -->
+<div id="particles-container"></div>
+
+<!-- Login Screen Overlay -->
+<div id="login-screen" class="fixed inset-0 bg-animated-gradient z-[1000] flex items-center justify-center p-4 transition-opacity duration-500">
+    <div class="login-card glass-effect p-8 md:p-10 rounded-[30px] text-center w-full max-w-[380px] shadow-2xl relative overflow-hidden transform hover:scale-[1.02] transition-transform duration-300">
+        <div class="text-6xl mb-6 floating drop-shadow-md">🔐</div>
+        <h2 class="text-3xl font-extrabold mb-3 text-gray-800 drop-shadow-sm">مرحباً بكِ</h2>
+        <p class="text-gray-600 mb-8 font-semibold text-sm">اختاري تاريخ لقائنا الأول للدخول لغرفتنا السرية</p>
+        
+        <input type="text" id="datePass" placeholder="YYYY-MM-DD" maxlength="10" dir="ltr" 
+               class="w-full p-4 rounded-2xl bg-white/50 border border-white/60 focus:outline-none focus:ring-2 focus:ring-primary focus:bg-white/80 text-center text-xl mb-6 transition-all shadow-inner font-bold tracking-widest text-gray-700">
+        
+        <button class="w-full p-4 rounded-2xl bg-gradient-to-r from-primary to-pink-400 text-white font-extrabold text-lg hover:shadow-[0_0_15px_rgba(255,107,129,0.7)] transition-all glow-btn" onclick="unlock()">الدخول إلى عالمنا ❤️</button>
+    </div>
+</div>
+
+<!-- Header -->
+<header class="py-10 px-4 text-center z-10 relative mt-6 w-full">
+    <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold mb-6 drop-shadow-sm flex justify-center items-center h-16">
+        <span id="typewriter-text" class="text-transparent bg-clip-text bg-gradient-to-r from-pink-500 to-indigo-500 tracking-wide pb-2">عالمنا الصغير ✨</span>
+    </h1>
+    <div class="inline-block glass-effect px-8 py-3 rounded-full shadow border border-white/60 transform hover:-translate-y-1 transition-transform">
+        <span class="text-xl font-extrabold text-gray-700" id="counter">نحن معاً منذ 0 يوماً</span>
+    </div>
+</header>
+
+<!-- Navigation -->
+<nav class="flex flex-wrap justify-center gap-3 md:gap-4 p-2 mb-10 sticky top-4 z-50 floating">
+    <button onclick="changeTab('home', this)" class="nav-btn transition-colors duration-300 glass-effect px-5 py-3 rounded-2xl cursor-pointer text-sm md:text-base font-bold shadow-md hover:bg-white text-gray-600">🏠 الرئيسية</button>
+    <button onclick="changeTab('msgs', this)" class="nav-btn transition-colors duration-300 glass-effect px-5 py-3 rounded-2xl cursor-pointer text-sm md:text-base font-bold shadow-md hover:bg-white text-gray-600">💌 رسائلنا</button>
+    <button onclick="changeTab('photos', this)" class="nav-btn transition-colors duration-300 glass-effect px-5 py-3 rounded-2xl cursor-pointer text-sm md:text-base font-bold shadow-md hover:bg-white text-gray-600">📸 صورنا</button>
+    <button onclick="changeTab('personal', this)" class="nav-btn transition-colors duration-300 glass-effect px-5 py-3 rounded-2xl cursor-pointer text-sm md:text-base font-bold shadow-md hover:bg-white text-gray-600">🤳 صور شخصية + فيديو</button>
+    <button onclick="changeTab('voices', this)" class="nav-btn transition-colors duration-300 glass-effect px-5 py-3 rounded-2xl cursor-pointer text-sm md:text-base font-bold shadow-md hover:bg-white text-gray-600">🫀 نبضي</button>
+</nav>
+
+<!-- Main Sections Container -->
+<div class="container w-full max-w-[650px] px-4 z-10 relative">
+    
+    <!-- Home Section -->
+    <div id="home" class="section block animate-[fadeIn_0.5s_ease-out]">
+        <div class="glass-effect p-8 md:p-10 rounded-[30px] text-center shadow-xl mb-6 relative overflow-hidden group">
+            <h3 class="text-3xl font-extrabold mb-4 text-gray-800 drop-shadow-sm">أهلاً يا أميرتي ❤️</h3>
+            <p class="text-gray-700 mb-8 leading-relaxed font-semibold text-lg max-w-md mx-auto">هذا المكان صُمِّم بحب ليكون عالمنا الخاص، لنحفظ فيه كل ذكرى جميلة وكل كلمة حب تخرج من أعماق القلب.</p>
+            <button class="bg-gradient-to-r from-yellow-400 to-orange-400 text-white w-full py-4 rounded-2xl font-bold text-xl pulse-btn hover:-translate-y-1 transition-transform shadow-lg" onclick="randomLove()">رسالة مفاجئة 🎲</button>
+        </div>
+    </div>
+
+    <!-- Messages Section -->
+    <div id="msgs" class="section hidden animate-[fadeIn_0.5s_ease-out]">
+        <div class="glass-effect p-8 rounded-[30px] shadow-xl mb-8">
+            <h3 class="text-2xl font-bold mb-5 text-gray-800 text-center drop-shadow-sm">اكتبي ذكرى جديدة ✍️</h3>
+            <textarea id="msgInput" rows="4" placeholder="بمَ يفكر قلبكِ الآن؟ اتركِ لي رسالة..." class="w-full p-5 rounded-2xl bg-white/50 border border-white/60 focus:outline-none focus:ring-[3px] focus:ring-primary focus:bg-white/80 text-gray-800 font-semibold mb-5 transition-all resize-none shadow-inner text-lg"></textarea>
+            <button class="w-full bg-gradient-to-r from-primary to-pink-500 text-white py-4 rounded-2xl font-bold text-xl glow-btn transition-all shadow-lg" onclick="saveMsg()">حفظ في صندوقنا الملون 💌</button>
+        </div>
+        <div id="msgsList" class="flex flex-col gap-4"></div>
+    </div>
+
+    <!-- Photos Section -->
+    <div id="photos" class="section hidden animate-[fadeIn_0.5s_ease-out]">
+        <div class="glass-effect p-6 rounded-[30px] shadow-xl mb-6 text-center">
+            <h3 class="text-2xl font-bold mb-2 text-gray-800 drop-shadow-sm">ذكرياتنا الجميلة 📸</h3>
+            <p class="text-gray-500 font-semibold text-sm mb-0">لحظات لا تُنسى جمعتنا ❤️</p>
+        </div>
+
+        <!-- Fixed 7 Images Gallery -->
+        <div class="grid grid-cols-2 gap-4 mb-6" id="fixedPhotoGrid">
+            <div onclick="openLightbox('images/1.jpg')" class="relative w-full h-[180px] rounded-3xl bg-cover bg-center shadow-lg border-[3px] border-white/60 cursor-pointer transform hover:scale-[1.04] hover:z-10 transition-all duration-300 group" style="background-image: url('images/1.jpg')">
+                <div class="absolute inset-0 bg-black/10 group-hover:bg-transparent transition-colors rounded-3xl"></div>
+            </div>
+            <div onclick="openLightbox('images/2.jpg')" class="relative w-full h-[180px] rounded-3xl bg-cover bg-center shadow-lg border-[3px] border-white/60 cursor-pointer transform hover:scale-[1.04] hover:z-10 transition-all duration-300 group" style="background-image: url('images/2.jpg')">
+                <div class="absolute inset-0 bg-black/10 group-hover:bg-transparent transition-colors rounded-3xl"></div>
+            </div>
+            <div onclick="openLightbox('images/3.jpg')" class="relative w-full h-[180px] rounded-3xl bg-cover bg-center shadow-lg border-[3px] border-white/60 cursor-pointer transform hover:scale-[1.04] hover:z-10 transition-all duration-300 group" style="background-image: url('images/3.jpg')">
+                <div class="absolute inset-0 bg-black/10 group-hover:bg-transparent transition-colors rounded-3xl"></div>
+            </div>
+            <div onclick="openLightbox('images/4.jpg')" class="relative w-full h-[180px] rounded-3xl bg-cover bg-center shadow-lg border-[3px] border-white/60 cursor-pointer transform hover:scale-[1.04] hover:z-10 transition-all duration-300 group" style="background-image: url('images/4.jpg')">
+                <div class="absolute inset-0 bg-black/10 group-hover:bg-transparent transition-colors rounded-3xl"></div>
+            </div>
+            <div onclick="openLightbox('images/5.jpg')" class="relative w-full h-[180px] rounded-3xl bg-cover bg-center shadow-lg border-[3px] border-white/60 cursor-pointer transform hover:scale-[1.04] hover:z-10 transition-all duration-300 group" style="background-image: url('images/5.jpg')">
+                <div class="absolute inset-0 bg-black/10 group-hover:bg-transparent transition-colors rounded-3xl"></div>
+            </div>
+            <div onclick="openLightbox('images/6.jpg')" class="relative w-full h-[180px] rounded-3xl bg-cover bg-center shadow-lg border-[3px] border-white/60 cursor-pointer transform hover:scale-[1.04] hover:z-10 transition-all duration-300 group" style="background-image: url('images/6.jpg')">
+                <div class="absolute inset-0 bg-black/10 group-hover:bg-transparent transition-colors rounded-3xl"></div>
+            </div>
+            <!-- 7th image full-width -->
+            <div onclick="openLightbox('images/7.jpg')" class="relative col-span-2 w-full h-[220px] rounded-3xl bg-cover bg-center shadow-lg border-[3px] border-white/60 cursor-pointer transform hover:scale-[1.02] hover:z-10 transition-all duration-300 group" style="background-image: url('images/7.jpg')">
+                <div class="absolute inset-0 bg-black/10 group-hover:bg-transparent transition-colors rounded-3xl"></div>
+            </div>
+        </div>
+
+        <!-- User-uploaded photos grid (shown ABOVE the upload form) -->
+        <div class="grid grid-cols-2 gap-4 mb-5" id="photoGrid"></div>
+
+        <!-- Add More Photos -->
+        <div class="glass-effect p-6 rounded-[30px] shadow-xl mb-4">
+            <h3 class="text-lg font-bold mb-5 text-gray-700 text-center">أضيفي المزيد من الصور 🌸</h3>
+            
+            <!-- Hidden file input -->
+            <input type="file" id="imgFileInput" accept="image/*" class="hidden" onchange="uploadImg(this)">
+            
+            <!-- Upload Button -->
+            <button onclick="document.getElementById('imgFileInput').click()" 
+                    class="w-full bg-gradient-to-r from-primary to-purple-400 text-white py-5 rounded-2xl font-bold text-lg glow-btn transition-all shadow-md flex items-center justify-center gap-3 hover:-translate-y-1">
+                <span class="text-2xl">📁</span>
+                <span>اختاري صورة من جهازك</span>
+            </button>
+            
+            <!-- Upload Progress/Status -->
+            <div id="uploadStatus" class="hidden mt-4 text-center text-green-600 font-bold text-sm animate-[fadeIn_0.3s_ease-out]">
+                ✅ تم رفع الصورة بنجاح!
+            </div>
+        </div>
+    </div>
+
+    <!-- Personal Photos & Video Section -->
+    <div id="personal" class="section hidden animate-[fadeIn_0.5s_ease-out]">
+        <div class="glass-effect p-6 rounded-[30px] shadow-xl mb-6 text-center">
+            <h3 class="text-2xl font-bold mb-2 text-gray-800 drop-shadow-sm">🤳 صورنا الشخصية والفيديوهات</h3>
+            <p class="text-gray-500 font-semibold text-sm">لحظات حبيبة من ذاكرتنا المشتركة 💕</p>
+        </div>
+
+        <!-- Fixed Photos Grid (9 photos) -->
+        <div class="grid grid-cols-2 gap-4 mb-6">
+            <div onclick="openLightbox('personal/1.jpg')" class="relative w-full h-[180px] rounded-3xl bg-cover bg-center shadow-lg border-[3px] border-white/60 cursor-pointer transform hover:scale-[1.04] hover:z-10 transition-all duration-300 group" style="background-image: url('personal/1.jpg')">
+                <div class="absolute inset-0 bg-black/10 group-hover:bg-transparent transition-colors rounded-3xl"></div>
+            </div>
+            <div onclick="openLightbox('personal/2.jpg')" class="relative w-full h-[180px] rounded-3xl bg-cover bg-center shadow-lg border-[3px] border-white/60 cursor-pointer transform hover:scale-[1.04] hover:z-10 transition-all duration-300 group" style="background-image: url('personal/2.jpg')">
+                <div class="absolute inset-0 bg-black/10 group-hover:bg-transparent transition-colors rounded-3xl"></div>
+            </div>
+            <div onclick="openLightbox('personal/3.jpg')" class="relative w-full h-[180px] rounded-3xl bg-cover bg-center shadow-lg border-[3px] border-white/60 cursor-pointer transform hover:scale-[1.04] hover:z-10 transition-all duration-300 group" style="background-image: url('personal/3.jpg')">
+                <div class="absolute inset-0 bg-black/10 group-hover:bg-transparent transition-colors rounded-3xl"></div>
+            </div>
+            <div onclick="openLightbox('personal/4.jpg')" class="relative w-full h-[180px] rounded-3xl bg-cover bg-center shadow-lg border-[3px] border-white/60 cursor-pointer transform hover:scale-[1.04] hover:z-10 transition-all duration-300 group" style="background-image: url('personal/4.jpg')">
+                <div class="absolute inset-0 bg-black/10 group-hover:bg-transparent transition-colors rounded-3xl"></div>
+            </div>
+            <div onclick="openLightbox('personal/5.jpg')" class="relative w-full h-[180px] rounded-3xl bg-cover bg-center shadow-lg border-[3px] border-white/60 cursor-pointer transform hover:scale-[1.04] hover:z-10 transition-all duration-300 group" style="background-image: url('personal/5.jpg')">
+                <div class="absolute inset-0 bg-black/10 group-hover:bg-transparent transition-colors rounded-3xl"></div>
+            </div>
+            <div onclick="openLightbox('personal/6.jpg')" class="relative w-full h-[180px] rounded-3xl bg-cover bg-center shadow-lg border-[3px] border-white/60 cursor-pointer transform hover:scale-[1.04] hover:z-10 transition-all duration-300 group" style="background-image: url('personal/6.jpg')">
+                <div class="absolute inset-0 bg-black/10 group-hover:bg-transparent transition-colors rounded-3xl"></div>
+            </div>
+            <div onclick="openLightbox('personal/7.jpg')" class="relative w-full h-[180px] rounded-3xl bg-cover bg-center shadow-lg border-[3px] border-white/60 cursor-pointer transform hover:scale-[1.04] hover:z-10 transition-all duration-300 group" style="background-image: url('personal/7.jpg')">
+                <div class="absolute inset-0 bg-black/10 group-hover:bg-transparent transition-colors rounded-3xl"></div>
+            </div>
+            <div onclick="openLightbox('personal/8.jpg')" class="relative w-full h-[180px] rounded-3xl bg-cover bg-center shadow-lg border-[3px] border-white/60 cursor-pointer transform hover:scale-[1.04] hover:z-10 transition-all duration-300 group" style="background-image: url('personal/8.jpg')">
+                <div class="absolute inset-0 bg-black/10 group-hover:bg-transparent transition-colors rounded-3xl"></div>
+            </div>
+            <!-- 9th photo full-width -->
+            <div onclick="openLightbox('personal/9.jpg')" class="relative col-span-2 w-full h-[220px] rounded-3xl bg-cover bg-center shadow-lg border-[3px] border-white/60 cursor-pointer transform hover:scale-[1.02] hover:z-10 transition-all duration-300 group" style="background-image: url('personal/9.jpg')">
+                <div class="absolute inset-0 bg-black/10 group-hover:bg-transparent transition-colors rounded-3xl"></div>
+            </div>
+        </div>
+
+        <!-- Fixed Videos — Premium Side by Side -->
+        <div class="mb-6">
+            <p class="text-center text-sm font-bold text-gray-500 mb-4">🎬 فيديوهاتنا</p>
+            <div class="grid grid-cols-2 gap-4">
+
+                <!-- Video 1 -->
+                <div class="relative rounded-3xl overflow-hidden shadow-2xl border-[3px] border-white/60 group bg-black" style="aspect-ratio: 9/16;">
+                    <video 
+                        class="absolute inset-0 w-full h-full object-cover"
+                        src="personal/video1.mp4"
+                        loop
+                        playsinline
+                        id="vid1">
+                    </video>
+                    <!-- Gradient overlay -->
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/10 pointer-events-none rounded-3xl"></div>
+                    <!-- Play/Pause button -->
+                    <button onclick="toggleVid('vid1', this)" 
+                            class="absolute inset-0 flex items-center justify-center group/btn">
+                        <div class="w-14 h-14 rounded-full bg-white/30 backdrop-blur-md flex items-center justify-center shadow-lg group-hover/btn:scale-110 transition-transform border border-white/50">
+                            <span class="vid-icon text-3xl">▶️</span>
+                        </div>
+                    </button>
+                    <p class="absolute bottom-3 left-0 right-0 text-center text-white text-xs font-bold drop-shadow-lg">فيديو 1 🎥</p>
+                </div>
+
+                <!-- Video 2 -->
+                <div class="relative rounded-3xl overflow-hidden shadow-2xl border-[3px] border-white/60 group bg-black" style="aspect-ratio: 9/16;">
+                    <video 
+                        class="absolute inset-0 w-full h-full object-cover"
+                        src="personal/video2.mp4"
+                        loop
+                        playsinline
+                        id="vid2">
+                    </video>
+                    <!-- Gradient overlay -->
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/10 pointer-events-none rounded-3xl"></div>
+                    <!-- Play/Pause button -->
+                    <button onclick="toggleVid('vid2', this)" 
+                            class="absolute inset-0 flex items-center justify-center group/btn">
+                        <div class="w-14 h-14 rounded-full bg-white/30 backdrop-blur-md flex items-center justify-center shadow-lg group-hover/btn:scale-110 transition-transform border border-white/50">
+                            <span class="vid-icon text-3xl">▶️</span>
+                        </div>
+                    </button>
+                    <p class="absolute bottom-3 left-0 right-0 text-center text-white text-xs font-bold drop-shadow-lg">فيديو 2 🎥</p>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Dynamic uploaded photos (appear above upload button) -->
+        <div class="grid grid-cols-2 gap-4 mb-5" id="personalImgGrid"></div>
+
+        <!-- Upload Personal Photo -->
+        <div class="glass-effect p-6 rounded-[30px] shadow-xl mb-5">
+            <h4 class="text-base font-bold mb-4 text-gray-700 text-center">📷 أضيفي صورة شخصية جديدة</h4>
+            <input type="file" id="personalImgInput" accept="image/*" class="hidden" onchange="uploadPersonalImg(this)">
+            <button onclick="document.getElementById('personalImgInput').click()"
+                    class="w-full bg-gradient-to-r from-pink-400 to-primary text-white py-4 rounded-2xl font-bold text-base glow-btn transition-all shadow-md flex items-center justify-center gap-3 hover:-translate-y-1">
+                <span class="text-xl">🖼️</span>
+                <span>اختاري صورة شخصية</span>
+            </button>
+            <div id="personalImgStatus" class="hidden mt-3 text-center text-green-600 font-bold text-sm">✅ تم رفع الصورة!</div>
+        </div>
+
+        <!-- Upload Video -->
+        <div class="glass-effect p-6 rounded-[30px] shadow-xl mb-5">
+            <h4 class="text-base font-bold mb-4 text-gray-700 text-center">🎬 أضيفي فيديو جديد</h4>
+            <input type="file" id="personalVideoInput" accept="video/*" class="hidden" onchange="uploadPersonalVideo(this)">
+            <button onclick="document.getElementById('personalVideoInput').click()"
+                    class="w-full bg-gradient-to-r from-purple-400 to-indigo-400 text-white py-4 rounded-2xl font-bold text-base glow-btn transition-all shadow-md flex items-center justify-center gap-3 hover:-translate-y-1">
+                <span class="text-xl">🎥</span>
+                <span>اختاري فيديو من جهازك</span>
+            </button>
+            <div id="personalVideoStatus" class="hidden mt-3 text-center text-green-600 font-bold text-sm">✅ تم رفع الفيديو!</div>
+        </div>
+
+        <!-- Dynamic Videos -->
+        <div class="flex flex-col gap-5" id="personalVideoGrid"></div>
+    </div>
+
+    <!-- نبضي Section -->
+    <div id="voices" class="section hidden animate-[fadeIn_0.5s_ease-out]">
+        <!-- Header -->
+        <div class="glass-effect p-7 rounded-[30px] shadow-xl mb-6 text-center relative overflow-hidden">
+            <div class="absolute inset-0 bg-gradient-to-br from-pink-100/60 to-purple-100/40 pointer-events-none"></div>
+            <div class="text-5xl mb-3 floating">🫀</div>
+            <h3 class="text-2xl font-extrabold text-gray-800 mb-1">نبضي</h3>
+            <p class="text-gray-500 font-semibold text-sm">أصوات من القلب إلى القلب 💕</p>
+        </div>
+
+        <!-- Voice Notes List -->
+        <div id="voicesList" class="flex flex-col gap-4">
+
+            <!-- Voice 1 -->
+            <div class="glass-effect rounded-[25px] p-4 shadow-lg flex items-center gap-4 border border-white/60 hover:scale-[1.01] transition-transform">
+                <button onclick="toggleVoice('v1', this)" 
+                        class="flex-shrink-0 w-12 h-12 rounded-full bg-gradient-to-br from-primary to-pink-400 flex items-center justify-center shadow-md hover:scale-105 transition-transform glow-btn">
+                    <span class="voice-icon text-xl text-white">▶</span>
+                </button>
+                <div class="flex-1 min-w-0">
+                    <!-- Waveform visual -->
+                    <div class="flex items-center gap-[3px] h-8 mb-1" id="wave-v1">
+                        <div class="w-1 bg-primary/50 rounded-full h-2 wave-bar"></div>
+                        <div class="w-1 bg-primary/60 rounded-full h-4 wave-bar"></div>
+                        <div class="w-1 bg-primary/70 rounded-full h-6 wave-bar"></div>
+                        <div class="w-1 bg-primary/80 rounded-full h-5 wave-bar"></div>
+                        <div class="w-1 bg-primary rounded-full h-7 wave-bar"></div>
+                        <div class="w-1 bg-primary/70 rounded-full h-4 wave-bar"></div>
+                        <div class="w-1 bg-primary/60 rounded-full h-6 wave-bar"></div>
+                        <div class="w-1 bg-primary/50 rounded-full h-3 wave-bar"></div>
+                        <div class="w-1 bg-primary/70 rounded-full h-5 wave-bar"></div>
+                        <div class="w-1 bg-primary/80 rounded-full h-7 wave-bar"></div>
+                        <div class="w-1 bg-primary/60 rounded-full h-4 wave-bar"></div>
+                        <div class="w-1 bg-primary/50 rounded-full h-3 wave-bar"></div>
+                        <div class="w-1 bg-primary/70 rounded-full h-6 wave-bar"></div>
+                        <div class="w-1 bg-primary/80 rounded-full h-5 wave-bar"></div>
+                        <div class="w-1 bg-primary/60 rounded-full h-4 wave-bar"></div>
+                        <div class="w-1 bg-primary/50 rounded-full h-2 wave-bar"></div>
+                    </div>
+                    <p class="text-xs text-gray-400 font-semibold" id="time-v1">0:00</p>
+                </div>
+                <span class="text-2xl">🎙️</span>
+                <audio id="v1" src="Voice/voice1.aac" onended="resetVoice('v1')"></audio>
+            </div>
+
+            <!-- Voice 2 -->
+            <div class="glass-effect rounded-[25px] p-4 shadow-lg flex items-center gap-4 border border-white/60 hover:scale-[1.01] transition-transform">
+                <button onclick="toggleVoice('v2', this)" 
+                        class="flex-shrink-0 w-12 h-12 rounded-full bg-gradient-to-br from-purple-400 to-pink-400 flex items-center justify-center shadow-md hover:scale-105 transition-transform">
+                    <span class="voice-icon text-xl text-white">▶</span>
+                </button>
+                <div class="flex-1 min-w-0">
+                    <div class="flex items-center gap-[3px] h-8 mb-1" id="wave-v2">
+                        <div class="w-1 bg-purple-400/50 rounded-full h-3 wave-bar"></div>
+                        <div class="w-1 bg-purple-400/70 rounded-full h-7 wave-bar"></div>
+                        <div class="w-1 bg-purple-400/60 rounded-full h-5 wave-bar"></div>
+                        <div class="w-1 bg-purple-400/80 rounded-full h-4 wave-bar"></div>
+                        <div class="w-1 bg-purple-400 rounded-full h-8 wave-bar"></div>
+                        <div class="w-1 bg-purple-400/60 rounded-full h-5 wave-bar"></div>
+                        <div class="w-1 bg-purple-400/80 rounded-full h-6 wave-bar"></div>
+                        <div class="w-1 bg-purple-400/50 rounded-full h-3 wave-bar"></div>
+                        <div class="w-1 bg-purple-400/70 rounded-full h-7 wave-bar"></div>
+                        <div class="w-1 bg-purple-400/60 rounded-full h-4 wave-bar"></div>
+                        <div class="w-1 bg-purple-400/80 rounded-full h-6 wave-bar"></div>
+                        <div class="w-1 bg-purple-400/50 rounded-full h-2 wave-bar"></div>
+                        <div class="w-1 bg-purple-400/70 rounded-full h-5 wave-bar"></div>
+                        <div class="w-1 bg-purple-400/60 rounded-full h-7 wave-bar"></div>
+                        <div class="w-1 bg-purple-400/50 rounded-full h-3 wave-bar"></div>
+                        <div class="w-1 bg-purple-400/80 rounded-full h-4 wave-bar"></div>
+                    </div>
+                    <p class="text-xs text-gray-400 font-semibold" id="time-v2">0:00</p>
+                </div>
+                <span class="text-2xl">💜</span>
+                <audio id="v2" src="Voice/voice2.aac" onended="resetVoice('v2')"></audio>
+            </div>
+
+            <!-- Voice 3 -->
+            <div class="glass-effect rounded-[25px] p-4 shadow-lg flex items-center gap-4 border border-white/60 hover:scale-[1.01] transition-transform">
+                <button onclick="toggleVoice('v3', this)" 
+                        class="flex-shrink-0 w-12 h-12 rounded-full bg-gradient-to-br from-pink-300 to-rose-400 flex items-center justify-center shadow-md hover:scale-105 transition-transform">
+                    <span class="voice-icon text-xl text-white">▶</span>
+                </button>
+                <div class="flex-1 min-w-0">
+                    <div class="flex items-center gap-[3px] h-8 mb-1" id="wave-v3">
+                        <div class="w-1 bg-rose-400/60 rounded-full h-4 wave-bar"></div>
+                        <div class="w-1 bg-rose-400/80 rounded-full h-6 wave-bar"></div>
+                        <div class="w-1 bg-rose-400/50 rounded-full h-3 wave-bar"></div>
+                        <div class="w-1 bg-rose-400 rounded-full h-8 wave-bar"></div>
+                        <div class="w-1 bg-rose-400/70 rounded-full h-5 wave-bar"></div>
+                        <div class="w-1 bg-rose-400/60 rounded-full h-7 wave-bar"></div>
+                        <div class="w-1 bg-rose-400/80 rounded-full h-4 wave-bar"></div>
+                        <div class="w-1 bg-rose-400/50 rounded-full h-6 wave-bar"></div>
+                        <div class="w-1 bg-rose-400/70 rounded-full h-3 wave-bar"></div>
+                        <div class="w-1 bg-rose-400/80 rounded-full h-7 wave-bar"></div>
+                        <div class="w-1 bg-rose-400/60 rounded-full h-5 wave-bar"></div>
+                        <div class="w-1 bg-rose-400/50 rounded-full h-4 wave-bar"></div>
+                        <div class="w-1 bg-rose-400 rounded-full h-6 wave-bar"></div>
+                        <div class="w-1 bg-rose-400/70 rounded-full h-3 wave-bar"></div>
+                        <div class="w-1 bg-rose-400/80 rounded-full h-5 wave-bar"></div>
+                        <div class="w-1 bg-rose-400/60 rounded-full h-2 wave-bar"></div>
+                    </div>
+                    <p class="text-xs text-gray-400 font-semibold" id="time-v3">0:00</p>
+                </div>
+                <span class="text-2xl">🌸</span>
+                <audio id="v3" src="Voice/voice3.aac" onended="resetVoice('v3')"></audio>
+            </div>
+
+            <!-- Voice 4 -->
+            <div class="glass-effect rounded-[25px] p-4 shadow-lg flex items-center gap-4 border border-white/60 hover:scale-[1.01] transition-transform">
+                <button onclick="toggleVoice('v4', this)" 
+                        class="flex-shrink-0 w-12 h-12 rounded-full bg-gradient-to-br from-blue-400 to-indigo-400 flex items-center justify-center shadow-md hover:scale-105 transition-transform">
+                    <span class="voice-icon text-xl text-white">▶</span>
+                </button>
+                <div class="flex-1 min-w-0">
+                    <div class="flex items-center gap-[3px] h-8 mb-1" id="wave-v4">
+                        <div class="w-1 bg-blue-400/60 rounded-full h-3 wave-bar"></div>
+                        <div class="w-1 bg-blue-400/80 rounded-full h-7 wave-bar"></div>
+                        <div class="w-1 bg-blue-400/50 rounded-full h-4 wave-bar"></div>
+                        <div class="w-1 bg-blue-400 rounded-full h-8 wave-bar"></div>
+                        <div class="w-1 bg-blue-400/70 rounded-full h-5 wave-bar"></div>
+                        <div class="w-1 bg-blue-400/60 rounded-full h-6 wave-bar"></div>
+                        <div class="w-1 bg-blue-400/80 rounded-full h-4 wave-bar"></div>
+                        <div class="w-1 bg-blue-400/50 rounded-full h-7 wave-bar"></div>
+                        <div class="w-1 bg-blue-400/70 rounded-full h-2 wave-bar"></div>
+                        <div class="w-1 bg-blue-400/80 rounded-full h-6 wave-bar"></div>
+                        <div class="w-1 bg-blue-400/60 rounded-full h-5 wave-bar"></div>
+                        <div class="w-1 bg-blue-400/50 rounded-full h-3 wave-bar"></div>
+                        <div class="w-1 bg-blue-400 rounded-full h-7 wave-bar"></div>
+                        <div class="w-1 bg-blue-400/70 rounded-full h-4 wave-bar"></div>
+                        <div class="w-1 bg-blue-400/80 rounded-full h-6 wave-bar"></div>
+                        <div class="w-1 bg-blue-400/60 rounded-full h-3 wave-bar"></div>
+                    </div>
+                    <p class="text-xs text-gray-400 font-semibold" id="time-v4">0:00</p>
+                </div>
+                <span class="text-2xl">💙</span>
+                <audio id="v4" src="Voice/voice4.aac" onended="resetVoice('v4')"></audio>
+            </div>
+
+            <!-- Voice 5 -->
+            <div class="glass-effect rounded-[25px] p-4 shadow-lg flex items-center gap-4 border border-white/60 hover:scale-[1.01] transition-transform">
+                <button onclick="toggleVoice('v5', this)" 
+                        class="flex-shrink-0 w-12 h-12 rounded-full bg-gradient-to-br from-orange-400 to-yellow-400 flex items-center justify-center shadow-md hover:scale-105 transition-transform">
+                    <span class="voice-icon text-xl text-white">▶</span>
+                </button>
+                <div class="flex-1 min-w-0">
+                    <div class="flex items-center gap-[3px] h-8 mb-1" id="wave-v5">
+                        <div class="w-1 bg-orange-400/60 rounded-full h-5 wave-bar"></div>
+                        <div class="w-1 bg-orange-400/80 rounded-full h-3 wave-bar"></div>
+                        <div class="w-1 bg-orange-400/50 rounded-full h-6 wave-bar"></div>
+                        <div class="w-1 bg-orange-400 rounded-full h-8 wave-bar"></div>
+                        <div class="w-1 bg-orange-400/70 rounded-full h-4 wave-bar"></div>
+                        <div class="w-1 bg-orange-400/60 rounded-full h-7 wave-bar"></div>
+                        <div class="w-1 bg-orange-400/80 rounded-full h-5 wave-bar"></div>
+                        <div class="w-1 bg-orange-400/50 rounded-full h-6 wave-bar"></div>
+                        <div class="w-1 bg-orange-400/70 rounded-full h-3 wave-bar"></div>
+                        <div class="w-1 bg-orange-400/80 rounded-full h-7 wave-bar"></div>
+                        <div class="w-1 bg-orange-400/60 rounded-full h-4 wave-bar"></div>
+                        <div class="w-1 bg-orange-400/50 rounded-full h-5 wave-bar"></div>
+                        <div class="w-1 bg-orange-400 rounded-full h-6 wave-bar"></div>
+                        <div class="w-1 bg-orange-400/70 rounded-full h-2 wave-bar"></div>
+                        <div class="w-1 bg-orange-400/80 rounded-full h-5 wave-bar"></div>
+                        <div class="w-1 bg-orange-400/60 rounded-full h-4 wave-bar"></div>
+                    </div>
+                    <p class="text-xs text-gray-400 font-semibold" id="time-v5">0:00</p>
+                </div>
+                <span class="text-2xl">🧡</span>
+                <audio id="v5" src="Voice/voice5.aac" onended="resetVoice('v5')"></audio>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- Lightbox -->
+<div id="lightbox" onclick="closeLightbox()" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-[3000] hidden items-center justify-center p-4">
+    <div class="relative max-w-lg w-full">
+        <img id="lightboxImg" src="" alt="صورة" class="w-full rounded-3xl shadow-2xl border-4 border-white/30 object-contain max-h-[80vh]">
+        <button onclick="closeLightbox()" class="absolute -top-4 -left-4 bg-white/90 w-10 h-10 rounded-full text-gray-700 font-bold text-xl shadow-lg hover:scale-110 transition-transform">✕</button>
+    </div>
+</div>
+
+<!-- Background Audio -->
+<audio id="bgMusic" loop>
+    <source src="music/love-song.mp3" type="audio/mpeg">
+</audio>
+
+<!-- Floating Music Control -->
+<button id="musicToggleBtn" onclick="toggleMusic()" class="fixed bottom-6 right-6 z-[2000] glass-effect w-14 h-14 rounded-full shadow-2xl border border-white/60 hover:scale-110 transition-transform duration-300 hidden items-center justify-center glow-btn focus:outline-none">
+    <span id="musicIcon" class="text-2xl drop-shadow-md">🎵</span>
+</button>
+
+<script src="script.js"></script>
+</body>
+</html>

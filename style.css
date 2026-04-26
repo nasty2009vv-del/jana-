@@ -1,0 +1,130 @@
+/* style.css */
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap');
+
+body {
+    font-family: 'Cairo', sans-serif;
+    margin: 0;
+    overflow-x: hidden;
+}
+
+/* Animated Gradient Background */
+.bg-animated-gradient {
+    background: linear-gradient(-45deg, #f3e8ff, #ffc0cb, #bae6fd, #e0c3fc);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+}
+
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Floating Animation */
+@keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-8px); }
+    100% { transform: translateY(0px); }
+}
+.floating {
+    animation: float 4s ease-in-out infinite;
+}
+
+/* Glassmorphism utility */
+.glass-effect {
+    background: rgba(255, 255, 255, 0.45);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    box-shadow: 0 10px 40px 0 rgba(114, 114, 114, 0.08);
+}
+
+/* Button Glow on Hover */
+.glow-btn:hover {
+    box-shadow: 0 0 18px rgba(255, 107, 129, 0.6);
+}
+
+/* Pulse Custom */
+@keyframes customPulse {
+    0% { box-shadow: 0 0 0 0 rgba(255, 165, 2, 0.6); }
+    70% { box-shadow: 0 0 0 12px rgba(255, 165, 2, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(255, 165, 2, 0); }
+}
+.pulse-btn {
+    animation: customPulse 2s infinite;
+}
+
+/* Shake Error */
+@keyframes shake {
+    0% { transform: translateX(0); }
+    25% { transform: translateX(-10px); }
+    50% { transform: translateX(10px); }
+    75% { transform: translateX(-10px); }
+    100% { transform: translateX(0); }
+}
+.error-shake {
+    animation: shake 0.3s;
+}
+
+/* Typewriter cursor */
+.typewriter {
+    display: inline-block;
+    overflow: hidden;
+    white-space: nowrap;
+    border-right: 3px solid #ff6b81;
+    animation: blink-caret .75s step-end infinite;
+}
+
+@keyframes blink-caret {
+    from, to { border-color: transparent }
+    50% { border-color: #ff6b81; }
+}
+
+/* Soft fadeIn animation for sections applied inside tailwind class name using arbitrary value */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Custom Scrollbar for better UX */
+::-webkit-scrollbar {
+    width: 6px;
+}
+::-webkit-scrollbar-thumb {
+    background: #ffb8c6; 
+    border-radius: 10px;
+}
+
+/* Particle Container Settings */
+#particles-container {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100vw; height: 100vh;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+}
+
+.particle {
+    position: absolute;
+    top: -10%;
+    animation: fall linear forwards;
+    opacity: 0.8;
+    text-shadow: 0px 4px 6px rgba(0,0,0,0.1);
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* Voice waveform animation */
+@keyframes waveAnim {
+    from { transform: scaleY(0.4); opacity: 0.5; }
+    to   { transform: scaleY(1.4); opacity: 1; }
+}
+.wave-bar {
+    transform-origin: bottom;
+}
